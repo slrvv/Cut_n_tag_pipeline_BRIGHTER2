@@ -22,4 +22,10 @@ pipeline/3_AssessAlignment/._3_DuplicateAssess.sh
 pipeline/3_AssessAlignment/._3_DuplicateAssessSumary.R
 pipeline/3_AssessAlignment/._3_FragAssessSumary.R
 pipeline/3_AssessAlignment/._3_MappingSummary.R
+pipeline/.DS_Store
+pipeline/._.DS_Store
+pipeline/._cut_and_tag_pipeline.sh
+experiment_summary_alignment_redo.cv
+experiment_summary_heatmap.csv
+pipeline/._README.md
 

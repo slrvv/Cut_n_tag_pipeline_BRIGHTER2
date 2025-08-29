@@ -1,0 +1,39 @@
+################################################################################
+#                                                                              #
+# cut & tag pipeline R-loop project                                            #
+#                                                                              #
+# 4. Reproducibility assessment                                                #
+# wetlab: Serkan Meydaner & Celeste Franconi                                   #
+# purpose: create deeptools heatmap for reproducibility assessment             #
+################################################################################
+
+#-----------------------------Paths--------------------------------------------#
+
+projPath=/project/ChromGroup_Seq_data/Serkan/2024_09
+experimentSummary=$projPath/experiment_summary_heatmap.csv
+namesummary=all_experiments_bam_summary_Serkan
+nameplot=all_experiments_corr_heatmap_Serkan
+
+#-------------------------Script-----------------------------------------------#
+
+bamfiles=()
+samples=()
+while IFS=, read -r SampleName R1 R2
+do
+   bamfile=$projPath/alignment/bam/$SampleName.mapped.sorted.bam
+   bamfilefiltered=$projPath/alignment/bam/$SampleName.mapped.sorted.filtered.bam
+   bamfiles+=" $bamfilefiltered"
+   samples+=" $SampleName"
+done < <(tail -n +2 $experimentSummary )
+
+echo $samples
+multiBamSummary bins --bamfiles $bamfiles -l $samples --binSize 2000 \
+  -o $projPath/alignment/bam/$namesummary.filtered.npz \
+  --blackListFileName $projPath/GRCh38_unified_blacklist.bed \
+  --outRawCounts $projPath/alignment/bam/$namesummary.filtered.rawCounts.tsv
+
+  
+plotCorrelation -in $projPath/alignment/bam/${namesummary}.filtered.npz -c pearson  \
+--colorMap bwr --plotNumbers  --removeOutliers --plotHeight 18 --plotWidth  20 \
+--plotFileFormat "pdf" -p heatmap -o $projPath/${nameplot}_2000_pearson_filtered.pdf \
+--outFileCorMatrix $projPath/${nameplot}_2000_pearson_filtered.cormatrix.txt\
